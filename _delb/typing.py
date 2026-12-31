@@ -18,7 +18,13 @@ from __future__ import annotations
 
 import sys
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Iterator, Sequence  # noqa: TC003
+from collections.abc import (  # noqa: TC003
+    Callable,
+    Iterable,
+    Iterator,
+    Mapping,
+    Sequence,
+)
 from io import IOBase  # noqa: TC003
 from typing import (
     TYPE_CHECKING,
@@ -32,10 +38,9 @@ from typing import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
     from types import SimpleNamespace
 
-    from _delb.nodes import Attribute, Siblings, TagAttributes  # , _TagDefinition
+    from _delb.nodes import Attribute, Siblings, TagAttributes
     from _delb.serializer import FormatOptions
     from _delb.xpath import QueryResults
     from _delb.xpath.ast import EvaluationContext
@@ -574,7 +579,7 @@ class _TagDefinition(NamedTuple):
     """
 
     local_name: str
-    attributes: Optional[_UnqualifiedAttributesData] = None
+    attributes: Optional[AttributesInput] = None
     children: tuple[NodeSource, ...] = ()
 
 
@@ -583,6 +588,9 @@ class TagNodeType(ParentNodeType):
 
     @abstractmethod
     def __contains__(self, item: AttributeAccessor | XMLNodeType) -> bool: ...
+
+    @abstractmethod
+    def __delitem__(self, key: AttributeAccessor) -> None: ...
 
     @overload
     @abstractmethod
@@ -834,11 +842,11 @@ class Traverser(Protocol):
 
 QualifiedName: TypeAlias = tuple[str, str]
 AttributeAccessor: TypeAlias = QualifiedName | str
-_AttributesData: TypeAlias = dict[QualifiedName, str]
-_UnqualifiedAttributesData: TypeAlias = dict[QualifiedName | str, str]
-AttributesInput: TypeAlias = Optional[
-    "_AttributesData | _UnqualifiedAttributesData | TagAttributes"
-]
+_AttributesData: TypeAlias = Mapping[QualifiedName, str]
+_UnqualifiedAttributesData: TypeAlias = "Mapping[AttributeAccessor, str]"
+AttributesInput: TypeAlias = (
+    "_AttributesData | Mapping[AttributeAccessor, str | Attribute] | TagAttributes"
+)
 
 Filter: TypeAlias = "Callable[[XMLNodeType], bool]"
 

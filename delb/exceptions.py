@@ -1,17 +1,17 @@
 # DO NOT EDIT! this files is generated.
 # flake8: noqa
 from _delb.exceptions import (
-    AmbiguousTreeError,
-    DelbBaseException,
-    FailedDocumentLoading,
-    InvalidCodePath,
-    InvalidOperation,
-    ParsingError,
-    ParsingProcessingError,
-    ParsingValidityError,
-    XPathEvaluationError,
-    XPathParsingError,
-    XPathUnsupportedStandardFeature,
+    AmbiguousTreeError as AmbiguousTreeError,
+    DelbBaseException as DelbBaseException,
+    FailedDocumentLoading as FailedDocumentLoading,
+    InvalidCodePath as InvalidCodePath,
+    InvalidOperation as InvalidOperation,
+    ParsingError as ParsingError,
+    ParsingProcessingError as ParsingProcessingError,
+    ParsingValidityError as ParsingValidityError,
+    XPathEvaluationError as XPathEvaluationError,
+    XPathParsingError as XPathParsingError,
+    XPathUnsupportedStandardFeature as XPathUnsupportedStandardFeature,
 )
 
 __all__ = (

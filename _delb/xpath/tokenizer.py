@@ -16,7 +16,7 @@
 from __future__ import annotations
 
 import re
-from enum import Enum
+from enum import Enum, auto
 from functools import lru_cache
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -30,12 +30,28 @@ if TYPE_CHECKING:
 
 # constants & data structures
 
-TokenType: Final = Enum(
-    "TokenType",
-    "STRING NAME SLASH_SLASH SLASH ASTERISK AXIS_SEPARATOR COLON DOT_DOT DOT "
-    "OPEN_BRACKET CLOSE_BRACKET STRUDEL EQUALS OPEN_PARENS CLOSE_PARENS COMMA PASEQ "
-    "OTHER_OPS NUMBER WHITESPACE",
-)
+
+class TokenType(Enum):
+    ASTERISK = auto()
+    AXIS_SEPARATOR = auto()
+    CLOSE_BRACKET = auto()
+    CLOSE_PARENS = auto()
+    COLON = auto()
+    COMMA = auto()
+    DOT = auto()
+    DOT_DOT = auto()
+    EQUALS = auto()
+    NAME = auto()
+    NUMBER = auto()
+    OPEN_BRACKET = auto()
+    OPEN_PARENS = auto()
+    OTHER_OPS = auto()
+    PASEQ = auto()
+    SLASH = auto()
+    SLASH_SLASH = auto()
+    STRING = auto()
+    STRUDEL = auto()
+    WHITESPACE = auto()
 
 
 COMPLEMENTING_TOKEN_TYPES: Final = {

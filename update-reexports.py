@@ -19,12 +19,13 @@ async def generate_reexports(exports: ast.Assign, target_file: Path) -> None:
         match node:
             case ast.Attribute():
                 assert isinstance(node.value, ast.Name)
-                b.write(f"{node.value.id},\n")
+                symbol = node.value.id
             case ast.Constant():
                 assert isinstance(node.value, str)
-                b.write(f"{node.value},\n")
+                symbol = node.value
             case _:
                 raise RuntimeError(f"Unhandled node type: {node.__class__.__name__}")
+        b.write(f"{symbol} as {symbol},\n")
 
     b.write(")\n")
     b.write(ast.unparse(exports))

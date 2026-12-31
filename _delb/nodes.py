@@ -118,7 +118,7 @@ def new_processing_instruction_node(  # pragma: no cover
 
 def new_tag_node(  # pragma: no cover
     local_name: str,
-    attributes: AttributesInput = None,
+    attributes: Optional[AttributesInput] = None,
     namespace: Optional[str] = None,
     children: Iterable[NodeSource] = (),
 ) -> TagNode:
@@ -303,31 +303,25 @@ class TagAttributes(MutableMapping[AttributeAccessor, Attribute]):
     A data type to access a tag node's attributes.
     """
 
-    __slots__ = (
-        "__data",
-        "__node",
-    )
+    __slots__ = ("__data", "__node")
 
-    def __init__(self, data: AttributesInput, node: TagNodeType) -> None:
+    def __init__(self, data: AttributesInput | None, node: TagNodeType) -> None:
         if (data is not None) and (not isinstance(data, Mapping)):
             raise TypeError
 
         self.__data: dict[QualifiedName, Attribute] = {}
         self.__node = node
         if isinstance(data, TagAttributes):
-            self.__data.update(
-                {
-                    name: Attribute(name, value)
-                    for name, value in (
-                        ((x.namespace, x.local_name), x.value) for x in data.values()
-                    )
-                }
-            )
+            for attribute in data.values():
+                qualified_name = (attribute.namespace, attribute.local_name)
+                self.__data[qualified_name] = Attribute(qualified_name, attribute.value)
         elif isinstance(data, Mapping):
             assert not isinstance(data, TagAttributes)
             for key, value in data.items():
                 name = self.__resolve_accessor(key)
-                self.__data[name] = Attribute(name, value)
+                self.__data[name] = Attribute(
+                    name, value if isinstance(value, str) else value.value
+                )
 
     def __contains__(self, item: Any) -> bool:
         return self.__resolve_accessor(item) in self.__data
@@ -1230,7 +1224,7 @@ class TagNode(_ParentNode, TagNodeType):
     def __init__(
         self,
         local_name: str,
-        attributes: AttributesInput = None,
+        attributes: Optional[AttributesInput] = None,
         namespace: Optional[str] = None,
         children: Iterable[NodeSource] = (),
     ) -> None:

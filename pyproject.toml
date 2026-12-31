@@ -183,7 +183,7 @@ check = "flake8 benchmarks _delb delb tests update-reexports.py"
 [tool.hatch.envs.mypy]
 dependencies = [
     "lxml-stubs",
-    "mypy>=1.20"
+    "mypy>=2.5"
 ]
 python = ">=3.14"
 skipinstall = true
@@ -217,6 +217,7 @@ check = "python -m pytest tests"
 [tool.mypy]
 disallow_untyped_defs = true
 implicit_reexport = false
+num_workers = "auto"
 strict = true
 warn_return_any = true
 warn_unreachable = true

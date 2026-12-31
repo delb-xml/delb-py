@@ -1,13 +1,13 @@
 # DO NOT EDIT! this files is generated.
 # flake8: noqa
 from _delb.nodes import (
-    Attribute,
-    CommentNode,
-    ProcessingInstructionNode,
-    Siblings,
-    TagAttributes,
-    TagNode,
-    TextNode,
+    Attribute as Attribute,
+    CommentNode as CommentNode,
+    ProcessingInstructionNode as ProcessingInstructionNode,
+    Siblings as Siblings,
+    TagAttributes as TagAttributes,
+    TagNode as TagNode,
+    TextNode as TextNode,
 )
 
 __all__ = (

@@ -35,6 +35,7 @@ from _delb.nodes import (
 from _delb.parser import Event, EventType, ParserOptions, TagEventData, parse_events
 from _delb.typing import (
     AttributeAccessor,
+    AttributesInput,
     InputStream,
     NodeSource,
     node_source_types,
@@ -91,7 +92,7 @@ def tag(
 def tag(  # noqa: C901
     local_name: str,
     attributes_or_child_nodes: (
-        Mapping[AttributeAccessor, str] | NodeSource | Sequence[NodeSource] | None
+        AttributesInput | NodeSource | Sequence[NodeSource] | None
     ) = None,
     child_nodes: NodeSource | Sequence[NodeSource] | None = None,
 ) -> _TagDefinition:
@@ -131,9 +132,12 @@ def tag(  # noqa: C901
     """
 
     def prepare_attributes(
-        attributes: Mapping[AttributeAccessor, str | Attribute],
+        attributes: AttributesInput | None,
     ) -> _UnqualifiedAttributesData:
-        result: _UnqualifiedAttributesData = {}
+        result: dict[AttributeAccessor, str] = {}
+
+        if attributes is None:
+            return result
 
         for key, value in attributes.items():
             match value:

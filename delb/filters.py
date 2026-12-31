@@ -1,14 +1,14 @@
 # DO NOT EDIT! this files is generated.
 # flake8: noqa
 from _delb.filters import (
-    altered_default_filters,
-    any_of,
-    is_comment_node,
-    is_processing_instruction_node,
-    is_root_node,
-    is_tag_node,
-    is_text_node,
-    not_,
+    altered_default_filters as altered_default_filters,
+    any_of as any_of,
+    is_comment_node as is_comment_node,
+    is_processing_instruction_node as is_processing_instruction_node,
+    is_root_node as is_root_node,
+    is_tag_node as is_tag_node,
+    is_text_node as is_text_node,
+    not_ as not_,
 )
 
 __all__ = (
