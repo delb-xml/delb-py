@@ -1,4 +1,4 @@
-from typing import NamedTuple
+from typing import TypedDict
 
 import pytest
 
@@ -11,26 +11,26 @@ class DoNothing(Transformation):
         pass
 
 
-class ResolveChoiceOptions(NamedTuple):
-    corr: bool = True
-    reg: bool = True
+class ResolveChoiceOptions(TypedDict):
+    corr: bool
+    reg: bool
 
 
-class ResolveChoice(Transformation):
-    options_class = ResolveChoiceOptions
+class ResolveChoice(Transformation[ResolveChoiceOptions]):
+    default_options = {"corr": True, "reg": True}
 
     def __init__(self, options=None):
         super().__init__(options)
         self.keep_selector = ",".join(
             (
-                "corr" if self.options.corr else "sic",
-                "reg" if self.options.reg else "orig",
+                "corr" if self.options["corr"] else "sic",
+                "reg" if self.options["reg"] else "orig",
             )
         )
         self.drop_selector = ",".join(
             (
-                "sic" if self.options.corr else "corr",
-                "orig" if self.options.reg else "reg",
+                "sic" if self.options["corr"] else "corr",
+                "orig" if self.options["reg"] else "reg",
             )
         )
 
@@ -117,7 +117,7 @@ def test_transformation_sequence():
         parser_options=ParserOptions(reduce_whitespace=True),
     )
     transformation = TransformationSequence(
-        ResolveCopyOf, ResolveChoice(ResolveChoiceOptions(corr=False))
+        ResolveCopyOf, ResolveChoice({"corr": False, "reg": True})
     )
     result = transformation(document.root, document)
     second_div = result.css_select("div").last

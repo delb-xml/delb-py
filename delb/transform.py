@@ -44,31 +44,32 @@ optional document where that tree originates from::
    tree = resolve_copy_of(tree, origin_document=document)
 
 
-:class:`typing.NamedTuple` are used to define options for transformations::
+:class:`typing.TypedDict` are used to define options for transformations::
 
-   from typing import Final, NamedTuple, TypedDict
-
-
-   class ResolveChoiceOptions(NamedTuple):
-       corr: bool = True
-       reg: bool = True
+   from typing import TypedDict
 
 
-   class ResolveChoice(Transformation):
-       options_class = ResolveChoiceOptions
+   class ResolveChoiceOptions(TypedDict):
+       corr: bool
+       reg: bool
+
+
+   # note that the options type must be passed as type variable!
+   class ResolveChoice(Transformation[ResolveChoiceOptions]):
+       default_options = {"corr": True, "reg": True}
 
        def __init__(self, options):
            super().__init__(options)
            self.keep_selector = ",".join(
                (
-                   "corr" if self.options.corr else "sic",
-                   "reg" if self.options.reg else "orig"
+                   "corr" if self.options["corr"] else "sic",
+                   "reg" if self.options["reg"] else "orig"
                )
             )
            self.drop_selector = ",".join(
                (
-                   "sic" if self.options.corr else "corr",
-                   "orig" if self.options.reg else "reg"
+                   "sic" if self.options["corr"] else "corr",
+                   "orig" if self.options["reg"] else "reg"
                )
            )
 
@@ -83,17 +84,7 @@ optional document where that tree originates from::
                choice_node.detach(retain_child_nodes=True)
 
 
-A transformation class that defines an ``option_class`` property can then either be used
-with its defaults or with alternate options::
-
-   resolve_choice = ResolveChoice()
-   tree = resolve_choice(tree)
-
-   resolve_choice = ResolveChoice(ResolveChoiceOptions(reg=False))
-   tree = resolve_choice(tree)
-
-
-Finally, concrete transformations can be chained, both as classes or instances. The
+Concrete transformations can be chained, both as classes or instances. The
 interface allows also to chain multiple chains::
 
    from delb.transform import TransformationSequence
@@ -110,13 +101,15 @@ interface allows also to chain multiple chains::
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Final, NamedTuple, Optional
+from typing import TYPE_CHECKING, Any, Final, Optional
 
-from delb import Document  # noqa: TC001
 
-# TODO figure out why mypy determines these don't exist
-from delb.nodes import TagNode  # type: ignore
-from delb.typing import TagNodeType  # type: ignore  # noqa: TC001
+from delb.nodes import TagNode
+
+if TYPE_CHECKING:
+    from delb import Document
+    from delb.typing import TagNodeType
+
 
 #
 
@@ -131,16 +124,16 @@ class TransformationBase(ABC):
         pass
 
 
-class Transformation(TransformationBase):
+class Transformation[Options: dict[str, Any]](TransformationBase):
     """This is a base class for any transformation algorithm."""
 
-    options_class: Optional[type] = None
+    default_options: Options | None = None
 
-    def __init__(self, options: Optional[NamedTuple] = None) -> None:
+    def __init__(self, options: Optional[Options] = None) -> None:
+        self.options: Final[Options | None] = (
+            self.default_options if options is None else options
+        )
         self.root: TagNodeType
-        if options is None and self.options_class is not None:
-            options = self.options_class()
-        self.options: Final = options
         self.__set_placeholder()
 
     def __call__(
