@@ -1,3 +1,5 @@
+from urllib.error import URLError
+
 import pytest
 from lxml import etree
 
@@ -41,7 +43,7 @@ def test_attributes(parser):
     ("unplugged", "exception"),
     (
         (True, {"expat": ParsingProcessingError, "lxml": etree.XMLSyntaxError}),
-        (False, {"expat": ConnectionError, "lxml": etree.XMLSyntaxError}),
+        (False, {"expat": (ConnectionError, URLError), "lxml": etree.XMLSyntaxError}),
     ),
 )
 def test_dtd_from_web(parser, unplugged, exception):
