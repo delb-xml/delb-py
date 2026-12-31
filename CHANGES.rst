@@ -13,6 +13,17 @@ Intentionally.
 
 .. NEVER USE NESTED LISTS IN THIS DOCUMENT!!
 
+0.6.2 (2027-01-01)
+------------------
+
+Fixes
+~~~~~
+
+- Fixes some typing issues, particularly around attribute data.
+- ⚠️ :class:`delb.transform.Transformation` now expects options to be defined as
+  :class:`typing.TypedDict` and declared as type variable.
+
+
 0.6.1 (2026-08-30)
 ------------------
 
