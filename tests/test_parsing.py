@@ -1,6 +1,5 @@
 import pytest
 from lxml import etree
-from urllib.error import HTTPError
 
 from delb import (
     CommentNode,
@@ -42,7 +41,7 @@ def test_attributes(parser):
     ("unplugged", "exception"),
     (
         (True, {"expat": ParsingProcessingError, "lxml": etree.XMLSyntaxError}),
-        (False, {"expat": HTTPError, "lxml": etree.XMLSyntaxError}),
+        (False, {"expat": ConnectionError, "lxml": etree.XMLSyntaxError}),
     ),
 )
 def test_dtd_from_web(parser, unplugged, exception):
