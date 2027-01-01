@@ -101,7 +101,7 @@ interface allows also to chain multiple chains::
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Final, Optional
+from typing import TYPE_CHECKING, Final, Optional, TypedDict
 
 
 from delb.nodes import TagNode
@@ -114,6 +114,12 @@ if TYPE_CHECKING:
 #
 
 
+# this is a workaround, TypedDict (or dict[str, Any]) wouldn't pass as type variable to
+# Transformation
+class OptionsDict(TypedDict):
+    pass
+
+
 class TransformationBase(ABC):
     """This base class defines the calling interface of transformations."""
 
@@ -124,7 +130,7 @@ class TransformationBase(ABC):
         pass
 
 
-class Transformation[Options: dict[str, Any]](TransformationBase):
+class Transformation[Options: OptionsDict](TransformationBase):
     """This is a base class for any transformation algorithm."""
 
     default_options: Options | None = None
@@ -195,4 +201,8 @@ class TransformationSequence(TransformationBase):
         return root
 
 
-__all__ = (Transformation.__name__, TransformationSequence.__name__)
+__all__ = (
+    Transformation.__name__,
+    TransformationBase.__name__,
+    TransformationSequence.__name__,
+)
