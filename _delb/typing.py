@@ -844,9 +844,9 @@ QualifiedName: TypeAlias = tuple[str, str]
 AttributeAccessor: TypeAlias = QualifiedName | str
 _AttributesData: TypeAlias = Mapping[QualifiedName, str]
 _UnqualifiedAttributesData: TypeAlias = "Mapping[AttributeAccessor, str]"
-AttributesInput: TypeAlias = (
-    "_AttributesData | Mapping[AttributeAccessor, str | Attribute] | TagAttributes"
-)
+# fmt: off
+AttributesInput: TypeAlias = "_AttributesData | Mapping[str, str] | Mapping[AttributeAccessor, str | Attribute] | TagAttributes"  # noqa: E501
+# fmt: on
 
 Filter: TypeAlias = "Callable[[XMLNodeType], bool]"
 

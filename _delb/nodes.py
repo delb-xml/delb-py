@@ -392,6 +392,10 @@ class TagAttributes(MutableMapping[AttributeAccessor, Attribute]):
         """Returns the attributes as :class:`str` instances in a :class:`dict`."""
         return {a.universal_name: a.value for a in self.values()}
 
+    def update(self, data: AttributesInput) -> None:  # type: ignore
+        for k, v in data.items():
+            self[k] = v
+
 
 # containers
 
