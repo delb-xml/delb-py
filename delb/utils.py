@@ -21,7 +21,11 @@ from typing import TYPE_CHECKING, Final
 
 from _delb.exceptions import InvalidCodePath
 from _delb.typing import TagNodeType
-from _delb.utils import first, get_traverser, last
+from _delb.utils import (  # noqa: I250
+    first as first,
+    get_traverser as get_traverser,
+    last as last,
+)
 
 if TYPE_CHECKING:
     from _delb.typing import XMLNodeType
